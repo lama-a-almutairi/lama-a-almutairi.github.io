@@ -7,13 +7,83 @@ const meta = {
 	title: "Projects",
 };
 
-// To add a project, copy the example below. To use a real image, put the file in public/projects/
-// and add: image: "/projects/my-image.png", imageAlt: "What the image shows",
+// To add a project, copy an entry below. Put its images in public/projects/<project-folder>/
+// and add: image: "/projects/marsam/my-image.png", imageAlt: "What the image shows",
 const projects = [
 	{
-		title: "Example Project",
+		title: "Humain One",
+		href: "https://www.humain.com/en/humain-one",
+		image: "/projects/humain-one/KM-1.png",
+		imageAlt: "Humain One chat interface with a conversation and message input.",
 		description:
-			"A brief description of the project: the problem it addresses, your approach and the outcome.",
+			"As part of the founding team for HumainOne, I worked on the Knowledge Manager, a multi-tenant, multilingual RAG system for enterprise search and policy queries. I developed the retrieval pipeline with query rewriting, query decomposition, Milvus vector search, and Qwen3 reranking. I implemented role-based access control with OpenFGA and, in collaboration with the document ingestion team, built citations that highlight the exact supporting content on source pages.",
+	},
+	{
+		title: "DeepSense",
+		image: "/projects/deep-sense/landing.jpg",
+		imageAlt: "Deep Sense landing page for deepfake audio detection.",
+		description:
+			"DeepSense is a team capstone project for detecting deepfake audio. I collected and preprocessed audio data, helped develop the spectrogram-based CNN, and contributed to the web application and APIs. The spectrogram model achieved 97.79% accuracy on 634 test spectrograms. Users can upload audio through the web interface to check whether it is genuine or manipulated.",
+	},
+	{
+		title: "Crowds and Urban Mobility During Large Events",
+		image: "/projects/crowds-and-urban-mobility-during-large-events/diagram.png",
+		imageAlt: "Workflow diagram for the crowds and urban mobility research project.",
+		org: "Center for Complex Engineering Systems (CCES), KACST and MIT",
+		href: "https://cces.mit.edu/project/crowds-and-urban-mobility-during-large-events/",
+		description:
+			"I build pipelines that combine event information with traffic data to forecast traffic during large events. I developed an agentic scraper using Crawl4AI and a source-grounded event-description pipeline with a reasoning model for candidate selection and human review. Approved descriptions are aggregated by day and embedded with jina-embeddings-v5. I use ImputeFormer to fill missing traffic observations and combine GPT-ST representations, Graph WaveNet, and a multimodal branch that fuses event and traffic embeddings. I also built the forecasting evaluation framework. Ongoing work focuses on collecting traffic data around upcoming events and improving event-induced traffic forecasts.",
+	},
+	{
+		title: "Marsam",
+		image: "/projects/marsam/Screenshot 2026-12-13 at 6.51.37\u202fPM.png",
+		imageAlt: "Marsam painting screen with an Arabic letter activity and a colored penguin.",
+		additionalImages: [
+			{
+				src: "/projects/marsam/Screenshot 2026-12-13 at 6.51.46\u202fPM.png",
+				alt: "Marsam augmented reality view showing a colored penguin in a room.",
+			},
+			{
+				src: "/projects/marsam/poster.jpeg",
+				alt: "A presenter beside the Marsam graduation project poster.",
+			},
+		],
+		description:
+			"Marsam helps children learn Arabic through painting, letter tracing, and augmented reality. I led the color mapping component, using projective texture mapping to transfer children's 2D paintings onto matching 3D models while preserving color placement. I developed infrastructure for storing artwork, 3D assets, and user information, and contributed to gamification and an interface using icons, pictures, and spoken Arabic guidance. Our team incorporated expert feedback and conducted a usability study with five children aged 4 to 11; all completed the 3D viewing task without errors.",
+	},
+	{
+		title: "Mazaduna",
+		image: "/projects/mazaduna/poster.jpg",
+		imageAlt: "Mazaduna project exhibition display with a poster and presentation table.",
+		description:
+			"I led a four-person team developing Mazaduna, an Arabic and English iOS app for remote real estate auctions. I implemented bidding, seller ratings, and localization, and handled deployment and testing. We built the app in Swift with Firebase Realtime Database and Cloud Firestore and delivered it over four Agile sprints. In usability testing, all five participants completed the tested tasks.",
+	},
+	{
+		title: "Intrusion Detection System",
+		image: "/projects/intrusion-detection-system/download.png",
+		imageAlt: "Bar chart comparing machine learning classifiers for intrusion detection.",
+		description:
+			"During my internship at KACST's National Center for Cybersecurity Technology, I implemented a Python machine learning pipeline using NSL-KDD to classify normal traffic and four attack categories. I handled categorical encoding, normalization, correlation-based feature analysis, model training, and evaluation. I compared seven classifiers using tenfold cross-validation and evaluated accuracy, precision, recall, and F1 score. Decision Tree and Random Forest were the strongest performers in my recorded cross-validation results.",
+	},
+	{
+		title: "AI Smart Surgery Scheduling",
+		image: "/projects/ai-smart-surgery-scheduling/social-card.png",
+		imageAlt: "A surgical team in an operating room.",
+		description:
+			"I worked with my team on constraint formulation, backtracking implementation, and testing for a Python operating-room scheduler. We modeled weekly scheduling as a constraint satisfaction problem across three rooms, accounting for working hours, equipment requirements, designated brain-surgery days, and supervision constraints. Our search retains the best schedule found within a time limit, aiming to maximize filled slots.",
+	},
+	{
+		title: "Twitter Sentiment Analysis",
+		image: "/projects/twitter-sentiment-analysis/SWE486.png",
+		imageAlt: "Charts showing the most common positive and negative words in the analyzed tweets.",
+		additionalImages: [
+			{
+				src: "/projects/twitter-sentiment-analysis/SWE486 (1).png",
+				alt: "Violin plot showing tweet text length by predicted sentiment.",
+			},
+		],
+		description:
+			"I collected and tokenized tweets about Mobily's services, built a custom Arabic sentiment lexicon, and created plots for a Python sentiment analysis project. The project used the Mazajak API to classify tweets, with visualizations of common positive and negative words and the relationship between tweet length and predicted sentiment.",
 	},
 ];
 ---
@@ -21,6 +91,8 @@ const projects = [
 <PageLayout meta={meta}>
 	<h1 class="title mb-12">Projects</h1>
 	<ul class="space-y-10" role="list">
-		{projects.map((project) => <ImageCard {...project} />)}
+		{projects.map((project) => (
+			<ImageCard {...project} />
+		))}
 	</ul>
 </PageLayout>

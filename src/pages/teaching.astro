@@ -7,27 +7,57 @@ const meta = {
 	title: "Teaching",
 };
 
-// To use a real image, put the file in public/teaching/ and add to an entry:
-// image: "/teaching/my-image.png", imageAlt: "What the image shows",
+// Put images in public/teaching/<teaching-folder>/ and add to the matching entry:
+// image: "/teaching/teachable-machine/my-image.png", imageAlt: "What the image shows",
 // TODO: add any university teaching from the academic CV.
 const teaching = [
 	{
-		title: "Person Re-ID Workshop",
+		title: "AI Trends",
+		image: "/teaching/ai-trends/tokba.jpg",
+		imageAlt:
+			"SAMI certificate of appreciation for presenting the Artificial Intelligence Trends workshop.",
 		org: "SAMI",
 		date: "2025",
-		description: "A 2-hour workshop to showcase our work on Person Re-ID for 25+ attendees.",
+		description:
+			"I co-facilitated a three-hour AI Trends workshop at SAMI for more than 50 participants from different departments, explaining the person re-identification and attribute recognition pipeline.",
 	},
 	{
 		title: "Workshop instructor, Teachable Machine",
+		image: "/teaching/teachable-machine/CFG_Girls.jpeg",
+		imageAlt: "Code for Girls presentation screen at the Teachable Machine workshop.",
+		additionalImages: [
+			{
+				src: "/teaching/teachable-machine/CFG_Girls2.jpeg",
+				alt: "Event banner for Code for Girls activities.",
+			},
+			{
+				src: "/teaching/teachable-machine/invite.jpg",
+				alt: "Arabic invitation to the Teachable Machine workshop.",
+			},
+		],
 		org: "Code for Girls",
 		date: "2022",
-		description: "A 2-hour introduction to machine learning for 50+ attendees.",
+		description:
+			"I prepared the slides and technical tutorial and delivered a two-hour Code for Girls workshop for more than 50 participants. The session introduced machine learning through collecting data, training models to classify images or sounds, and exporting models for deployment.",
 	},
 	{
 		title: "Assistant instructor, front-end web development",
+		image: "/teaching/front-end-web-development/code_for_girls_bootcamp.jpeg",
+		imageAlt: "An instructor helping participants during a Code for Girls web development session.",
+		additionalImages: [
+			{
+				src: "/teaching/front-end-web-development/code_for_girls_bootcamp_2.jpeg",
+				alt: "Participants following a coding presentation during the web development bootcamp.",
+			},
+			{
+				src: "/teaching/front-end-web-development/code_for_girls_bootcamp3.jpeg",
+				alt: "Participants gathered around tables at the Code for Girls bootcamp.",
+			},
+		],
 		org: "Code for Girls",
 		date: "2022",
-		description: "Over 20 hours teaching web fundamentals to participants aged 12 to 28.",
+		description:
+			"I served as an assistant instructor for more than 20 hours, teaching front-end web development fundamentals to participants aged 12 to 28. I worked with small groups to support learningand help participants complete their projects.",
 	},
 ];
 ---
@@ -35,6 +65,8 @@ const teaching = [
 <PageLayout meta={meta}>
 	<h1 class="title mb-12">Teaching</h1>
 	<ul class="space-y-10" role="list">
-		{teaching.map((item) => <ImageCard {...item} />)}
+		{teaching.map((item) => (
+			<ImageCard {...item} />
+		))}
 	</ul>
 </PageLayout>

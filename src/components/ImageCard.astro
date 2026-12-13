@@ -1,33 +1,72 @@
 ---
 interface Props {
+	additionalImages?: { src: string; alt: string }[];
 	date?: string;
 	description: string;
+	href?: string;
 	image?: string;
 	imageAlt?: string;
 	org?: string;
 	title: string;
 }
 
-const { date, description, image, imageAlt = "", org, title } = Astro.props;
+const {
+	additionalImages = [],
+	date,
+	description,
+	href,
+	image,
+	imageAlt = "",
+	org,
+	title,
+} = Astro.props;
 ---
 
-<li class="grid gap-4 sm:grid-cols-[14rem_1fr]">
-	{
-		image ? (
-			<img alt={imageAlt} class="aspect-video w-full rounded object-cover" src={image} />
-		) : (
-			<div class="border-muted text-muted flex aspect-video w-full items-center justify-center rounded border-2 border-dashed text-xs">
-				Image
-			</div>
-		)
-	}
+<li class:list={["grid gap-4", image && "sm:grid-cols-[14rem_1fr]"]}>
+	{image && (
+		<div>
+			<a class="block" href={image}>
+				<img
+					alt={imageAlt}
+					class="aspect-video w-full rounded object-contain"
+					loading="lazy"
+					src={image}
+				/>
+			</a>
+			{additionalImages.length > 0 && (
+				<details class="mt-2">
+					<summary class="text-muted cursor-pointer text-xs">
+						More images ({additionalImages.length})
+					</summary>
+					<div class="mt-2 grid grid-cols-2 gap-2">
+						{additionalImages.map(({ src, alt }) => (
+							<a class="block" href={src}>
+								<img
+									alt={alt}
+									class="aspect-video w-full rounded object-contain"
+									loading="lazy"
+									src={src}
+								/>
+							</a>
+						))}
+					</div>
+				</details>
+			)}
+		</div>
+	)}
 	<div>
-		<h2 class="text-accent-2 font-semibold">{title}</h2>
-		{
-			(org || date) && (
-				<p class="text-muted mt-1 text-xs">{[org, date].filter(Boolean).join(" · ")}</p>
-			)
-		}
-		<p class="mt-1">{description}</p>
+		<h2 class="text-accent-2 font-semibold">
+			{href ? (
+				<a class="cactus-link" href={href}>
+					{title}
+				</a>
+			) : (
+				title
+			)}
+		</h2>
+		{(org || date) && (
+			<p class="text-muted mt-1 text-xs">{[org, date].filter(Boolean).join(" · ")}</p>
+		)}
+		{description && <p class="mt-1">{description}</p>}
 	</div>
 </li>
